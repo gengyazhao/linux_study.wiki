@@ -4,3 +4,19 @@ Welcome to the linux_study wiki!
 :
 echo $?
 显示为0
+
+:> file
+:和>结合使用，把一个文件截断到0长度，没有修改它的权限。如果文件之前并不存在，则创建它。
+举例：
+[root@linux]$ cat test.sh
+#!/bin/bash
+echo "\$#=$#"
+echo "\$0=$0"
+echo "\$1=$1"
+echo "\$2=$2"
+echo "\$@=$@"
+echo "\$?=$?"
+[root@linux]$ :> test.sh
+[root@linux]$ cat test.sh
+[root@linux]$
+：>的作用与cat /dev/null > file的作用相同。

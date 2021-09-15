@@ -34,3 +34,26 @@ linux有两种安装方式，字符和图形。
 不输入任何信息，直接按Enter，则进入图形安装界面。
 
 如果已经安装的系统出现了问题，可以按F5，然后在boot：后输入linux rescue，就可以进入系统修复模式。如果系统的GRUB没有写到MBR上，就用这种模式来恢复。
+
+
+硬盘安装过程：
+
+1、下载好光盘镜像文件，放到磁盘某个分区，例如：E:\linux目录中
+2、下载Grub for DOS软件，http://sysoft.zdwx.com/grub/download.html，要下载的软件是all_fs_g.zip
+3、解压all_fs_g.zip文件，然后将解压后的目录放到磁盘的任意分区，这是我们放到D盘，并且重命名为grub，同时将d:\grub\grldr复制到D盘根目录下。
+4、解压缩linux光盘镜像文件，将其中的isolinux目录完全复制到D盘根目录下。
+5、编辑d:\boot.ini文件，在文件末行增加d:\grldr="Start from grub"。boot.ini是隐藏文件，如果D盘没有，把C盘的复制过来。
+6、重启windows系统，可以看到两个引导选项，选择从“Start from grub”启动。
+7、启动完毕，系统提示符变为grub>.
+8、从本步骤开始，进行引导设置，首先输入：
+grub>root (hd1,1)
+其实在输入root后，按下TAB键，就会列出所有可识别的硬盘。
+9、紧接上面的，输入如下命令，装入linux内核：
+grub>kernel (hd1,1)/isolinux/vmlinuz
+或者：grub>kernel /isolinux/vmlinuz
+10、装入RedHat的安装文件，执行如下命令：
+grub>initrd (hd1,1)/isolinux/initrd.img
+或者：grub>initrd /isolinux/initrd.img
+11、最后，启动安装程序，输入如下命令：
+grub>boot
+12、在选择linux安装方式时，选择“硬盘驱动器”

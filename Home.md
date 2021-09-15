@@ -57,3 +57,8 @@ grub>initrd (hd1,1)/isolinux/initrd.img
 11、最后，启动安装程序，输入如下命令：
 grub>boot
 12、在选择linux安装方式时，选择“硬盘驱动器”
+
+
+Ctrl + Alt + F1-F6可以打开不同的terminal,在命令行输入startx或者按下Ctrl + Alt + F7可以切换到图形界面。
+
+
